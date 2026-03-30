@@ -83,6 +83,7 @@ function clearLocalStorageRequest() {
 		);
 	}
 }
+
 function editNote() {
 	const title = document.getElementById("newNoteInput").value;
 	if (title) {
@@ -167,10 +168,10 @@ function emptyTrashRequest() {
 function clearLocalStorage() {
 	localStorage.removeItem("d4rkNotes");
 	localStorage.removeItem("d4rkTrash");
-	localStorage.removeItem("d4rkWallpaper"); // Clear wallpaper
+	localStorage.removeItem("d4rkWallpaper");
 	notes = [];
 	trash = [];
-	document.body.style.backgroundImage = "none"; // Reset to default
+	document.body.style.backgroundImage = "none";
 	originalBackground = "none";
 	updateLists();
 	closeconFirmationMessage();
@@ -212,95 +213,41 @@ function updateLists() {
 	});
 }
 
-let wallpapers = rawUrl; // Use local data directly
-let isWallpapersLoaded = true; // Already loaded, no fetch needed
-
 const rawUrl = {
 	"cp": [
-		{
-			"title": "Kanike",
-			"url": "../images/1.jpg"
-		},
-		{
-			"title": "Kanike",
-			"url": "../images/2.jpg"
-		},
-		{
-			"title": "Gojo",
-			"url": "../images/3.jpg"
-		},
-		{
-			"title": "Gojo",
-			"url": "../images/4.jpg"
-		},
-		{
-			"title": "Gojo",
-			"url": "../images/5.jpg"
-		},
-		{
-			"title": "Gojo",
-			"url": "../images/6.jpg"
-		}
+		{ "title": "Kanike", "url": "../images/1.jpg" },
+		{ "title": "Kanike", "url": "../images/2.jpg" },
+		{ "title": "Gojo",   "url": "../images/3.jpg" },
+		{ "title": "Gojo",   "url": "../images/4.jpg" },
+		{ "title": "Gojo",   "url": "../images/5.jpg" },
+		{ "title": "Gojo",   "url": "../images/6.jpg" }
 	],
 	"pc": [
-		{
-			"title": "Demon Slayer",
-			"url": "../images/7.jpg"
-		},
-		{
-			"title": "Gojo",
-			"url": "../images/8.jpg"
-		},
-		{
-			"title": "Kanike",
-			"url": "../images/9.jpg"
-		},
-		{
-			"title": "Kanike",
-			"url": "../images/10.jpg"
-		}
+		{ "title": "Demon Slayer", "url": "../images/7.jpg"  },
+		{ "title": "Gojo",         "url": "../images/8.jpg"  },
+		{ "title": "Kanike",       "url": "../images/9.jpg"  },
+		{ "title": "Kanike",       "url": "../images/10.jpg" }
 	]
-}
+};
 
-
-async function loadWallpapers() {
-	try {
-		const response = await fetch(rawUrl);
-		if (!response.ok) throw new Error("Failed to fetch");
-		wallpapers = await response.json(); // Loads your JSON into wallpapers object
-		isWallpapersLoaded = true;
-		console.log("Wallpapers loaded from GitHub:", wallpapers);
-	} catch (error) {
-		console.error("Error loading wallpapers:", error);
-		openMessage("Failed to load wallpapers from GitHub!", "ok");
-		// Fallback to empty or defaults if needed
-		wallpapers = { cp: [], pc: [] };
-		isWallpapersLoaded = true;
-	}
-}
+let wallpapers = rawUrl;
+let isWallpapersLoaded = true;
 
 let originalBackground = document.body.style.backgroundImage || "none";
 let selectedWallpaper = null;
 
 function openWallpaperModal() {
-	if (!isWallpapersLoaded) {
-		openMessage("Loading wallpapers...", "ok");
-		return;
-	}
 	document.getElementById("wallpaperModal").style = "display: flex;";
-	// Reset selections
 	document.querySelectorAll(".wallpaper-preview").forEach((preview) => {
 		preview.classList.remove("selected");
 	});
 	selectedWallpaper = null;
 
-	// Populate previews
 	const cellphoneGrid = document.getElementById("cellphone-previews");
 	const pcGrid = document.getElementById("pc-previews");
 	cellphoneGrid.innerHTML = "";
 	pcGrid.innerHTML = "";
 
-	// Cellphone previews
 	wallpapers.cp.forEach((wp, index) => {
 		const preview = document.createElement("div");
 		preview.className = "wallpaper-preview";
@@ -314,7 +261,6 @@ function openWallpaperModal() {
 		cellphoneGrid.appendChild(preview);
 	});
 
-	// PC previews
 	wallpapers.pc.forEach((wp, index) => {
 		const preview = document.createElement("div");
 		preview.className = "wallpaper-preview";
@@ -328,7 +274,6 @@ function openWallpaperModal() {
 		pcGrid.appendChild(preview);
 	});
 
-	// Highlight current wallpaper
 	const savedWallpaper = localStorage.getItem("d4rkWallpaper");
 	if (savedWallpaper) {
 		Object.keys(wallpapers).forEach((category) => {
@@ -357,7 +302,7 @@ function previewWallpaper(wallpaperId) {
 		return;
 	}
 
-	console.log("Previewing:", wallpaper.title, wallpaperId); // Debug
+	console.log("Previewing:", wallpaper.title, wallpaperId);
 	const fullUrl =
 		wallpaper.url +
 		(wallpaper.url.includes("?") ? "&" : "?") +
@@ -366,7 +311,7 @@ function previewWallpaper(wallpaperId) {
 
 	const img = new Image();
 	img.onload = () => {
-		console.log("Preview loaded:", wallpaperId); // Debug
+		console.log("Preview loaded:", wallpaperId);
 		document.body.style.backgroundImage = `url('${wallpaper.url}')`;
 		document.body.style.backgroundSize = "cover";
 		document.body.style.backgroundPosition = "center";
@@ -381,7 +326,7 @@ function previewWallpaper(wallpaperId) {
 			selectedPreview.classList.add("selected");
 		}
 		selectedWallpaper = wallpaperId;
-		console.log("selectedWallpaper set to:", selectedWallpaper); // Debug
+		console.log("selectedWallpaper set to:", selectedWallpaper);
 	};
 	img.onerror = () => {
 		console.error("Failed to load preview:", wallpaper.url);
@@ -416,7 +361,7 @@ function setWallpaper(wallpaperId) {
 		document.body.style.backgroundPosition = "center";
 		document.body.style.backgroundRepeat = "no-repeat";
 		originalBackground = `url('${cleanUrl}')`;
-		localStorage.setItem("d4rkWallpaper", cleanUrl); // Save URL to localStorage
+		localStorage.setItem("d4rkWallpaper", cleanUrl);
 		closeModal();
 		openMessage(`${wallpaper.title} wallpaper set!`, "ok");
 	};
@@ -429,16 +374,16 @@ function setWallpaper(wallpaperId) {
 }
 
 function applyWallpaper() {
-	console.log("Apply clicked, selectedWallpaper:", selectedWallpaper); // Debug
+	console.log("Apply clicked, selectedWallpaper:", selectedWallpaper);
 	if (selectedWallpaper) {
 		setWallpaper(selectedWallpaper);
 	} else {
 		openMessage("Please select a wallpaper first!", "ok");
 	}
 }
-// New function to cancel and revert
+
 function cancelWallpaper() {
-	document.body.style.backgroundImage = originalBackground; // Restore original
+	document.body.style.backgroundImage = originalBackground;
 	closeModal();
 }
 
@@ -449,6 +394,7 @@ function closeconFirmationMessage() {
 		document.getElementById("conFirmationMessage").style.display = "none";
 	}, 300);
 }
+
 function closeModal() {
 	document.getElementById("editModal").style.display = "none";
 	document.getElementById("wallpaperModal").style.display = "none";
@@ -481,29 +427,27 @@ function display_c7() {
 	mytime = setTimeout(display_ct7, refresh);
 }
 
-// Update window.onload to fetch on load
-window.onload = async () => {
-    // Load saved wallpaper
-    const savedWallpaper = localStorage.getItem("d4rkWallpaper");
-    if (savedWallpaper) {
-        const img = new Image();
-        img.onload = () => {
-            document.body.style.backgroundImage = `url('${savedWallpaper}')`;
-            document.body.style.backgroundSize = "cover";
-            document.body.style.backgroundPosition = "center";
-            document.body.style.backgroundRepeat = "no-repeat";
-            originalBackground = `url('${savedWallpaper}')`;
-            console.log("Loaded saved wallpaper:", savedWallpaper);
-        };
-        img.onerror = () => {
-            console.error("Failed to load saved wallpaper:", savedWallpaper);
-            document.body.style.backgroundImage = "none";
-            originalBackground = "none";
-        };
-        img.src = savedWallpaper;
-    }
+window.onload = () => {
+	const savedWallpaper = localStorage.getItem("d4rkWallpaper");
+	if (savedWallpaper) {
+		const img = new Image();
+		img.onload = () => {
+			document.body.style.backgroundImage = `url('${savedWallpaper}')`;
+			document.body.style.backgroundSize = "cover";
+			document.body.style.backgroundPosition = "center";
+			document.body.style.backgroundRepeat = "no-repeat";
+			originalBackground = `url('${savedWallpaper}')`;
+			console.log("Loaded saved wallpaper:", savedWallpaper);
+		};
+		img.onerror = () => {
+			console.error("Failed to load saved wallpaper:", savedWallpaper);
+			document.body.style.backgroundImage = "none";
+			originalBackground = "none";
+		};
+		img.src = savedWallpaper;
+	}
 
-    updateLists();
-    showSection("notes");
-    display_ct7();
+	updateLists();
+	showSection("notes");
+	display_ct7();
 };
