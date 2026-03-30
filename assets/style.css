@@ -2,17 +2,17 @@
 /* start::Fontimport */
 @font-face {
 	font-family: "Panton";
-	src: url("https://zexx13feb.github.io/font/Panton.ttf") format("opentype");
+	src: url("./Panton.ttf") format("opentype");
 }
 
 @font-face {
 	font-family: "Borned";
-	src: url("https://zexx13feb.github.io/font/Borned.ttf") format("opentype");
+	src: url("./Borned.ttf") format("opentype");
 }
 
 @font-face {
 	font-family: "riv";
-	src: url("https://bca-x666x-team.github.io/riv.ttf");
+	src: url("./riv.ttf");
 }
 /* end::Fontimport */
 
