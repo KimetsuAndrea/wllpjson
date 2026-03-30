@@ -215,18 +215,18 @@ function updateLists() {
 
 const rawUrl = {
 	"cp": [
-		{ "title": "Kanike", "url": "../images/1.jpg" },
-		{ "title": "Kanike", "url": "../images/2.jpg" },
-		{ "title": "Gojo",   "url": "../images/3.jpg" },
-		{ "title": "Gojo",   "url": "../images/4.jpg" },
-		{ "title": "Gojo",   "url": "../images/5.jpg" },
-		{ "title": "Gojo",   "url": "../images/6.jpg" }
+		{ "title": "Kanike", "url": "./images/1.jpg" },
+		{ "title": "Kanike", "url": "./images/2.jpg" },
+		{ "title": "Gojo",   "url": "./images/3.jpg" },
+		{ "title": "Gojo",   "url": "./images/4.jpg" },
+		{ "title": "Gojo",   "url": "./images/5.jpg" },
+		{ "title": "Gojo",   "url": "./images/6.jpg" }
 	],
 	"pc": [
-		{ "title": "Demon Slayer", "url": "../images/7.jpg"  },
-		{ "title": "Gojo",         "url": "../images/8.jpg"  },
-		{ "title": "Kanike",       "url": "../images/9.jpg"  },
-		{ "title": "Kanike",       "url": "../images/10.jpg" }
+		{ "title": "Demon Slayer", "url": "./images/7.jpg"  },
+		{ "title": "Gojo",         "url": "./images/8.jpg"  },
+		{ "title": "Kanike",       "url": "./images/9.jpg"  },
+		{ "title": "Kanike",       "url": "./images/10.jpg" }
 	]
 };
 
