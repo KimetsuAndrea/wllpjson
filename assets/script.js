@@ -212,8 +212,8 @@ function updateLists() {
 	});
 }
 
-let wallpapers = {}; // Initialize empty
-let isWallpapersLoaded = false;
+let wallpapers = rawUrl; // Use local data directly
+let isWallpapersLoaded = true; // Already loaded, no fetch needed
 
 const rawUrl = {
 	"cp": [
@@ -483,29 +483,27 @@ function display_c7() {
 
 // Update window.onload to fetch on load
 window.onload = async () => {
-	await loadWallpapers(); // Load from your raw URL
+    // Load saved wallpaper
+    const savedWallpaper = localStorage.getItem("d4rkWallpaper");
+    if (savedWallpaper) {
+        const img = new Image();
+        img.onload = () => {
+            document.body.style.backgroundImage = `url('${savedWallpaper}')`;
+            document.body.style.backgroundSize = "cover";
+            document.body.style.backgroundPosition = "center";
+            document.body.style.backgroundRepeat = "no-repeat";
+            originalBackground = `url('${savedWallpaper}')`;
+            console.log("Loaded saved wallpaper:", savedWallpaper);
+        };
+        img.onerror = () => {
+            console.error("Failed to load saved wallpaper:", savedWallpaper);
+            document.body.style.backgroundImage = "none";
+            originalBackground = "none";
+        };
+        img.src = savedWallpaper;
+    }
 
-	// Load saved wallpaper (from previous localStorage setup)
-	const savedWallpaper = localStorage.getItem("d4rkWallpaper");
-	if (savedWallpaper) {
-		const img = new Image();
-		img.onload = () => {
-			document.body.style.backgroundImage = `url('${savedWallpaper}')`;
-			document.body.style.backgroundSize = "cover";
-			document.body.style.backgroundPosition = "center";
-			document.body.style.backgroundRepeat = "no-repeat";
-			originalBackground = `url('${savedWallpaper}')`;
-			console.log("Loaded saved wallpaper:", savedWallpaper);
-		};
-		img.onerror = () => {
-			console.error("Failed to load saved wallpaper:", savedWallpaper);
-			document.body.style.backgroundImage = "none";
-			originalBackground = "none";
-		};
-		img.src = savedWallpaper;
-	}
-
-	updateLists();
-	showSection("notes");
-	display_ct7();
+    updateLists();
+    showSection("notes");
+    display_ct7();
 };
